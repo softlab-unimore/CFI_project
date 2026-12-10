@@ -335,7 +335,7 @@ def evaluate():
         streaming=streaming,
     )
 
-    """def sse_event(event_name: str, data: str) -> str:
+    def sse_event(event_name: str, data: str) -> str:
         # SSE format: event: <name>\n data: <payload>\n\n
         # data must not contain raw newlines unless you split into multiple data: lines
         data = data.replace("\r", "")
@@ -365,7 +365,7 @@ def evaluate():
             yield sse_event("error", "Generation failed")
         finally:
             if hasattr(general_feedback_message, "close"):
-                general_feedback_message.close()"""
+                general_feedback_message.close()
 
     if general_feedback_message == -1:
         return bad_request("Internal processing error. Please try again later.")
@@ -373,7 +373,7 @@ def evaluate():
     if streaming:
         #return stream()
         return Response(
-            general_feedback_message, #stream(),
+            stream(),
             content_type="text/event-stream; charset=utf-8",
             headers={
                 "Cache-Control": "no-cache",
